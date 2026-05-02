@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": " Search engine blocker",
+  "version": "1.0",
+
+  "description": "Intercepts any search queries and redirects them to another search engine.",
+
+  "icons": {
+    "48": "icons/icon48.jpg"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "basedblock@mozilla.org",
+      "data_collection_permissions": {
+        "required": ["websiteActivity", "searchTerms"]
+      }
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.google.com/*", 
+        "*://*.bing.com/*",
+        "*://*.duckduckgo.com/*",
+        "*://*.ecosia.org/*",
+        "*://*.yahoo.com/*",
+        "*://4get.ca/*",
+        "*://*.mojeek.com/*",
+        "*://*.startpage.com/*",
+        "*://wiby.me/*",
+        "*://searx.tiekoetter.com/*"
+        ],
+      "js": ["main.js"]
+    }
+  ]
+}
